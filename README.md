@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Product metrics setup
+
+Product views and payment-link clicks are stored in Supabase and refresh on the page every five seconds.
+
+1. Run `supabase/migrations/20261211_product_metrics.sql` in the Supabase SQL Editor.
+2. Copy `.env.example` to `.env.local` and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Keep the service-role key server-only; do not prefix it with `NEXT_PUBLIC_`.
+
+A view is counted once per browser tab session when a product card becomes visible. Each payment-link click counts once. Replace the sample social URLs in `app/(pillar)/content.ts` with your profile links.
+
 ## Getting Started
 
 First, run the development server:
@@ -18,7 +28,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The interface uses the local SF Pro Display files in `public/fonts` throughout.
 
 ## Learn More
 
